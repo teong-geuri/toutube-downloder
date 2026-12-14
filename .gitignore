@@ -1,0 +1,8 @@
+node_modules/
+dist/
+output/
+bin/
+*.exe
+*.part
+*.tgz
+SHA256SUMS.txt
