@@ -7,3 +7,4 @@ bin/
 *.part
 *.tgz
 SHA256SUMS.txt
+*.ps1
