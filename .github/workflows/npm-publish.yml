@@ -1,35 +1,114 @@
 name: Publish npm CLI
+
 on:
-  release:
-    types: [published]
+  push:
+    tags:
+      - "npm-v*"
+
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "npm version (e.g. 1.0.1)"
+        required: true
+        type: string
+
 permissions:
   contents: read
   id-token: write
+
+concurrency:
+  group: npm-publish
+  cancel-in-progress: false
+
 jobs:
   publish:
-    if: startsWith(github.event.release.tag_name, 'npm-v')
     runs-on: windows-latest
-    env:
-      TAG: ${{ github.event.release.tag_name }}
+    timeout-minutes: 20
+
     steps:
-      - uses: actions/checkout@v6
+      - name: Checkout
+        uses: actions/checkout@v6
         with:
-          ref: ${{ github.sha }}
           persist-credentials: false
+
       - name: Setup Node.js
         uses: actions/setup-node@v6
         with:
           node-version: "26"
           architecture: x64
           registry-url: https://registry.npmjs.org
-          cache: npm
-          cache-dependency-path: package-lock.json
+          package-manager-cache: false
 
       - name: Install Dependencies
         run: npm ci --no-fund
-      - shell: pwsh
+
+      - name: Security Audit
+        run: npm audit --audit-level=moderate
+
+      - name: Set npm Version
+        shell: pwsh
+        env:
+          TAG: ${{ github.ref_name }}
+          INPUT_VERSION: ${{ inputs.version }}
         run: |
-          if ($env:TAG -notmatch '^npm-v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$') { throw "Use npm-vX.Y.Z" }
-          npm version ($env:TAG.Substring(5)) --no-git-tag-version --allow-same-version
-          if ($LASTEXITCODE -ne 0) { throw "Version update failed" }
-      - run: npm publish --access public
+          if ($env:GITHUB_EVENT_NAME -eq "workflow_dispatch") {
+            $version = $env:INPUT_VERSION
+          } else {
+            $version = $env:TAG -replace '^npm-v', ''
+          }
+
+          if ($version -notmatch '^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$') {
+            throw "Invalid npm version"
+          }
+
+          npm version "$version" --no-git-tag-version --allow-same-version
+
+          if ($LASTEXITCODE -ne 0) {
+            throw "Version update failed"
+          }
+
+          Write-Host "npm Version: $version"
+
+      - name: Check License
+        shell: pwsh
+        run: |
+          if (!(Test-Path LICENSE)) {
+            throw "LICENSE file not found"
+          }
+
+          $pkg = Get-Content package.json -Raw | ConvertFrom-Json
+
+          if ($pkg.license -ne "MIT") {
+            throw "Invalid package license"
+          }
+
+      - name: Test and Build
+        run: npm test
+
+      - name: Verify npm Package
+        shell: pwsh
+        run: |
+          $result = npm pack --dry-run --json
+
+          if ($LASTEXITCODE -ne 0) {
+            throw "Package verification failed"
+          }
+
+          $package = $result | ConvertFrom-Json
+          $files = @($package.files.path)
+
+          foreach ($required in @("LICENSE", "README.md", "dist/main.js", "package.json")) {
+            if ($files -notcontains $required) {
+              throw "Missing package file: $required"
+            }
+          }
+
+          if ($files -match '\.exe$') {
+            throw "EXE must not be included in npm package"
+          }
+
+          Write-Host "Package verification successful"
+
+      - name: Publish to npm Registry
+        run: npm publish --access public --tag latest
+        
