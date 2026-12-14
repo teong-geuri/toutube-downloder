@@ -1,0 +1,103 @@
+
+name: Build and Release Windows EXE
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.event.release.tag_name }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    env:
+      TAG: ${{ github.event.release.tag_name }}
+      GH_TOKEN: ${{ github.token }}
+
+    steps:
+      - name: Checkout tagged source
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: "26"
+          architecture: "x64"
+          package-manager-cache: false
+
+      - name: Print build information
+        shell: pwsh
+        run: |
+          Write-Host "Version: $env:TAG"
+          node --version
+
+      - name: Check JavaScript
+        run: node --check main.js
+
+      - name: Build Windows EXE
+        run: node --build-sea sea-config.json
+
+      - name: Verify build output
+        shell: pwsh
+        run: |
+          if (!(Test-Path "YouTubeAAC.exe")) {
+            throw "Build failed"
+          }
+
+      - name: Generate SHA256 checksum
+        shell: pwsh
+        run: |
+          $hash = (Get-FileHash `
+            "YouTubeAAC.exe" `
+            -Algorithm SHA256).Hash.ToLower()
+
+          "$hash  YouTubeAAC.exe" |
+            Set-Content SHA256SUMS.txt -Encoding ascii
+
+      - name: Upload Release Assets
+        shell: pwsh
+        run: |
+          gh release upload "$env:TAG" `
+            YouTubeAAC.exe `
+            SHA256SUMS.txt `
+            --clobber
+
+          if ($LASTEXITCODE -ne 0) {
+            throw "Release upload failed"
+          }
+
+      - name: Set latest stable release
+        shell: pwsh
+        run: |
+          $tags = gh api --paginate `
+            "repos/$env:GITHUB_REPOSITORY/releases" `
+            --jq '.[] | select(.draft == false and .prerelease == false) | select(any(.assets[]; .name == "YouTubeAAC.exe")) | .tag_name'
+
+          if ($LASTEXITCODE -ne 0) {
+            throw "Failed to retrieve releases"
+          }
+
+          $latest = $tags |
+            Where-Object { $_ -match '^v\d+\.\d+\.\d+$' } |
+            Sort-Object { [version]($_.Substring(1)) } -Descending |
+            Select-Object -First 1
+
+          if ($latest) {
+            gh release edit "$latest" --latest
+
+            if ($LASTEXITCODE -ne 0) {
+              throw "Failed to set latest release"
+            }
+
+            Write-Host "Latest release: $latest"
+          }
