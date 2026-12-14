@@ -1,0 +1,9 @@
+{
+  "main": "dist/main.js",
+  "output": "youtube-downloder_cli.exe",
+  "useSnapshot": false,
+  "useCodeCache": false,
+  "assets": {
+    "version": "exe-version.txt"
+  }
+}
