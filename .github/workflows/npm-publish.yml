@@ -1,0 +1,31 @@
+name: Publish npm CLI
+on:
+  release:
+    types: [published]
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publish:
+    if: startsWith(github.event.release.tag_name, 'npm-v')
+    runs-on: windows-latest
+    env:
+      TAG: ${{ github.event.release.tag_name }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "26"
+          registry-url: https://registry.npmjs.org
+          architecture: x64
+          package-manager-cache: false
+      - run: npm install --no-audit --no-fund
+      - shell: pwsh
+        run: |
+          if ($env:TAG -notmatch '^npm-v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$') { throw "Use npm-vX.Y.Z" }
+          npm version ($env:TAG.Substring(5)) --no-git-tag-version --allow-same-version
+          if ($LASTEXITCODE -ne 0) { throw "Version update failed" }
+      - run: npm publish --access public

@@ -1,5 +1,5 @@
 {
-  "main": "dist/main.js",
+  "main": "build/exe.js",
   "output": "youtube-downloder_cli.exe",
   "useSnapshot": false,
   "useCodeCache": false,

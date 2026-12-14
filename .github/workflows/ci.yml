@@ -1,0 +1,29 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "26"
+          architecture: x64
+          package-manager-cache: false
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - run: npm pack --dry-run
+      - run: npm run build:exe
+      - shell: pwsh
+        run: |
+          $actual = (& .\youtube-downloder_cli.exe --version | Out-String).Trim()
+          if ($LASTEXITCODE -ne 0 -or $actual -ne (Get-Content exe-version.txt -Raw).Trim()) { throw "EXE version test failed" }
