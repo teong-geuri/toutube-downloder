@@ -1,9 +1,11 @@
+
 {
-  "main": "build/exe.js",
-  "output": "youtube-downloder_cli.exe",
-  "useSnapshot": false,
-  "useCodeCache": false,
-  "assets": {
-    "version": "exe-version.txt"
-  }
+    "main": "build/exe.js",
+    "output": "youtube-downloder_cli.exe",
+    "disableExperimentalSEAWarning": true,
+    "useSnapshot": false,
+    "useCodeCache": false,
+    "assets": {
+        "version": "exe-version.txt"
+    }
 }

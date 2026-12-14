@@ -38,12 +38,15 @@
     "access": "public"
   },
   "devDependencies": {
-    "@eslint/js": "9.39.1",
-    "@types/node": "22.19.1",
-    "esbuild": "0.27.0",
-    "eslint": "9.39.1",
-    "globals": "16.5.0",
-    "typescript": "5.9.3",
-    "typescript-eslint": "8.48.1"
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.0.0",
+    "esbuild": "latest",
+    "eslint": "^10.17.0",
+    "globals": "latest",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.75.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
   }
 }
