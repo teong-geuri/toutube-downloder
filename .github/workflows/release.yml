@@ -81,14 +81,36 @@ jobs:
             throw "EXE version verification failed"
           }
 
+      - name: Prepare Licenses
+        shell: pwsh
+        run: |
+          if (!(Test-Path LICENSE)) {
+            throw "Project LICENSE file not found"
+          }
+
+          $nodeVersion = (node --version).Trim()
+
+          $licenseUrl = "https://raw.githubusercontent.com/nodejs/node/$nodeVersion/LICENSE"
+
+          Invoke-WebRequest `
+            -Uri $licenseUrl `
+            -OutFile NODE-LICENSE.txt `
+            -ErrorAction Stop
+
+          Write-Host "Project license: MIT"
+          Write-Host "Node.js license: $nodeVersion"
+
       - name: Generate SHA256
         shell: pwsh
         run: |
-          $hash = (
-            Get-FileHash youtube-downloder_cli.exe -Algorithm SHA256
-          ).Hash.ToLower()
-
-          "$hash  youtube-downloder_cli.exe" |
+          Get-FileHash `
+            youtube-downloder_cli.exe, `
+            LICENSE, `
+            NODE-LICENSE.txt `
+            -Algorithm SHA256 |
+            ForEach-Object {
+              "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)"
+            } |
             Set-Content SHA256SUMS.txt -Encoding ascii
 
       - name: Publish GitHub Release
@@ -100,11 +122,15 @@ jobs:
             gh release upload "$env:TAG" `
               youtube-downloder_cli.exe `
               SHA256SUMS.txt `
+              LICENSE `
+              NODE-LICENSE.txt `
               --clobber
           } else {
             gh release create "$env:TAG" `
               youtube-downloder_cli.exe `
               SHA256SUMS.txt `
+              LICENSE `
+              NODE-LICENSE.txt `
               --verify-tag `
               --generate-notes `
               --title "$env:TAG" `

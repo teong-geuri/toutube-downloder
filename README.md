@@ -8,7 +8,7 @@
 ![npm Downloads](https://img.shields.io/npm/dm/youtube-downloder_cli)
 ![Platform](https://img.shields.io/badge/Platform-Windows%20x64-blue)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6)
-![License](https://img.shields.io/badge/License-UNLICENSED-gray)
+![License](https://img.shields.io/badge/License-MIT-green)
 
 TypeScript 기반의 Windows 오디오 다운로드 및 변환 CLI 프로그램입니다.
 
@@ -354,6 +354,8 @@ yt-dlp는 기본적으로 프로그램 실행 시 자동으로 업데이트됩�
 
 ## License
 
-UNLICENSED
+This project is licensed under the MIT License.
 
-이 프로젝트 자체의 공개 소스 라이선스는 아직 지정되지 않았습니다.
+See the [LICENSE](LICENSE) file for details.
+
+Copyright (c) 2026 teong-geuri
