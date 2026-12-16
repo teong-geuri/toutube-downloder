@@ -1,4 +1,4 @@
-# youtube-downloder_cli
+# youtube-downloder-cli
 
 **YouTube Audio Downloader & Converter**
 
