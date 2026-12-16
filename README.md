@@ -4,8 +4,8 @@
 
 [![CI](https://github.com/teong-geuri/toutube-downloder/actions/workflows/ci.yml/badge.svg)](https://github.com/teong-geuri/toutube-downloder/actions/workflows/ci.yml)
 [![GitHub Release](https://img.shields.io/github/v/release/teong-geuri/toutube-downloder)](https://github.com/teong-geuri/toutube-downloder/releases)
-[![npm](https://img.shields.io/npm/v/youtube-downloder_cli)](https://www.npmjs.com/package/youtube-downloder_cli)
-![npm Downloads](https://img.shields.io/npm/dm/youtube-downloder_cli)
+[![npm](https://img.shields.io/npm/v/youtube-downloder-cli)](https://www.npmjs.com/package/youtube-downloder-cli)
+![npm Downloads](https://img.shields.io/npm/dm/youtube-downloder-cli)
 ![Platform](https://img.shields.io/badge/Platform-Windows%20x64-blue)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6)
 ![License](https://img.shields.io/badge/License-MIT-green)
@@ -40,13 +40,13 @@ TypeScript 기반의 Windows 오디오 다운로드 및 변환 CLI 프로그램�
 
 ### Windows EXE
 
-- [Download Latest EXE](https://github.com/teong-geuri/toutube-downloder/releases/latest/download/youtube-downloder_cli.exe)
+- [Download Latest EXE](https://github.com/teong-geuri/toutube-downloder/releases/latest/download/youtube-downloder-cli.exe)
 - [All GitHub Releases](https://github.com/teong-geuri/toutube-downloder/releases)
 
 Node.js를 별도로 설치할 필요가 없습니다. EXE는 대화형 콘솔 및 CLI 인수를 모두 지원합니다.
 
 ```powershell
-.\youtube-downloder_cli.exe
+.\youtube-downloder-cli.exe
 ```
 
 저장소가 비공개인 경우 다운로드하려면 저장소 접근 권한이 필요합니다.
@@ -56,68 +56,68 @@ Node.js를 별도로 설치할 필요가 없습니다. EXE는 대화형 콘솔 �
 Node.js 22.13.0 이상이 필요합니다. 패키지가 npm Registry에 게시된 후 다음 명령으로 설치할 수 있습니다.
 
 ```powershell
-npm install -g youtube-downloder_cli
+npm install -g youtube-downloder-cli
 ```
 
 설치 없이 실행:
 
 ```powershell
-npx youtube-downloder_cli@latest --help
+npx youtube-downloder-cli@latest --help
 ```
 
 npm 버전에는 대화형 콘솔 메뉴가 포함되지 않으며, 인수 없이 실행하면 도움말을 출력합니다.
 
 ## Usage
 
-다음 예제는 npm CLI 기준입니다. EXE에서는 `youtube-downloder_cli` 대신 `.\youtube-downloder_cli.exe`를 사용하면 됩니다. `URL`은 다운로드 및 이용 권한을 확보한 콘텐츠의 주소로 대체합니다.
+다음 예제는 npm CLI 기준입니다. EXE에서는 `youtube-downloder-cli` 대신 `.\youtube-downloder-cli.exe`를 사용하면 됩니다. `URL`은 다운로드 및 이용 권한을 확보한 콘텐츠의 주소로 대체합니다.
 
 ### Help and Version
 
 ```powershell
-youtube-downloder_cli --help
-youtube-downloder_cli --version
+youtube-downloder-cli --help
+youtube-downloder-cli --version
 ```
 
 ### AAC Conversion
 
 ```powershell
-youtube-downloder_cli --format aac "URL"
+youtube-downloder-cli --format aac "URL"
 ```
 
 ### MP3 Conversion
 
 ```powershell
-youtube-downloder_cli --format mp3 "URL"
+youtube-downloder-cli --format mp3 "URL"
 ```
 
 ### Opus Conversion
 
 ```powershell
-youtube-downloder_cli --format opus "URL"
+youtube-downloder-cli --format opus "URL"
 ```
 
 ### Original Audio
 
 ```powershell
-youtube-downloder_cli --no-convert "URL"
+youtube-downloder-cli --no-convert "URL"
 ```
 
 ### AAC Stream Copy
 
 ```powershell
-youtube-downloder_cli --source aac --format aac-copy "URL"
+youtube-downloder-cli --source aac --format aac-copy "URL"
 ```
 
 ### Custom Output Directory
 
 ```powershell
-youtube-downloder_cli --output ./audio "URL"
+youtube-downloder-cli --output ./audio "URL"
 ```
 
 ### Multiple URLs
 
 ```powershell
-youtube-downloder_cli --format aac "URL1" "URL2"
+youtube-downloder-cli --format aac "URL1" "URL2"
 ```
 
 ## CLI Options
@@ -169,7 +169,7 @@ youtube-downloder_cli --format aac "URL1" "URL2"
 기본 설치 경로:
 
 ```text
-%LOCALAPPDATA%\youtube-downloder_cli\bin\
+%LOCALAPPDATA%\youtube-downloder-cli\bin\
 ```
 
 외부 프로그램의 최초 다운로드 시 GitHub 릴리스에서 제공하는 SHA-256 digest를 검증합니다. 검증 정보가 없거나 해시가 일치하지 않으면 설치를 중단합니다.
@@ -227,7 +227,7 @@ Output: `dist/main.js`
 npm run build:exe
 ```
 
-Output: `youtube-downloder_cli.exe`
+Output: `youtube-downloder-cli.exe`
 
 ### Verify npm Package
 
@@ -318,13 +318,13 @@ JavaScript 패키지만 npm Registry에 게시하며, npm 배포용 GitHub Relea
 ### npm CLI
 
 ```powershell
-npm update -g youtube-downloder_cli
+npm update -g youtube-downloder-cli
 ```
 
 ### yt-dlp
 
 ```powershell
-youtube-downloder_cli --update
+youtube-downloder-cli --update
 ```
 
 yt-dlp는 기본적으로 프로그램 실행 시 자동으로 업데이트됩니다.
