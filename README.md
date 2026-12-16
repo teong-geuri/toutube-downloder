@@ -2,9 +2,10 @@
 
 **YouTube Audio Downloader & Converter**
 
-[![CI](https://github.com/teong-geuri/toutube-downloder/actions/workflows/ci.yml/badge.svg)](https://github.com/teong-geuri/toutube-downloder/actions/workflows/ci.yml)
-[![GitHub Release](https://img.shields.io/github/v/release/teong-geuri/toutube-downloder)](https://github.com/teong-geuri/toutube-downloder/releases)
+[![CI](https://github.com/teong-geuri/youtube-downloder/actions/workflows/ci.yml/badge.svg)](https://github.com/teong-geuri/youtube-downloder/actions/workflows/ci.yml)
+[![GitHub Release](https://img.shields.io/github/v/release/teong-geuri/youtube-downloder)](https://github.com/teong-geuri/youtube-downloder/releases)
 [![npm](https://img.shields.io/npm/v/youtube-downloder-cli)](https://www.npmjs.com/package/youtube-downloder-cli)
+[![GitHub Packages](https://github.com/teong-geuri/youtube-downloder/actions/workflows/github-packages.yml/badge.svg)](https://github.com/teong-geuri/youtube-downloder/packages)
 ![npm Downloads](https://img.shields.io/npm/dm/youtube-downloder-cli)
 ![Platform](https://img.shields.io/badge/Platform-Windows%20x64-blue)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6)
@@ -22,26 +23,28 @@ TypeScript 기반의 Windows 오디오 다운로드 및 변환 CLI 프로그램�
 - FFmpeg, FFprobe, Deno 자동 설치
 - 최초 다운로드 시 SHA-256 무결성 검사
 - Windows Portable EXE 및 npm JavaScript CLI 지원
-- 독립적인 배포 버전 관리
+- npm Registry 및 GitHub Packages 지원
+- Git 태그 기반 통합 버전 관리
+- GitHub Actions 기반 자동 빌드 및 배포
 - GitHub Actions 기반 CI/CD
 
 ## Distribution
 
-| Feature | Windows EXE | npm CLI |
-|---|---|---|
-| Distribution | GitHub Releases | npm Registry |
-| Interactive Menu | Supported | Not supported |
-| CLI Arguments | Supported | Supported |
-| Node.js Required | No | Yes |
-| Platform | Windows x64 | Windows x64 |
-| Version Tag | `exe-vX.Y.Z` | `npm-vX.Y.Z` |
+| Feature | Windows EXE | npm CLI | GitHub Packages |
+|---|---|---|---|
+| Distribution | GitHub Releases | npm Registry | GitHub Packages |
+| Interactive Menu | Supported | Not supported | Not supported |
+| CLI Arguments | Supported | Supported | Supported |
+| Node.js Required | No | Yes | Yes |
+| Platform | Windows x64 | Windows x64 | Windows x64 |
+| Version Tag | `vX.Y.Z` | `vX.Y.Z` | `vX.Y.Z` |
 
 ## Installation
 
 ### Windows EXE
 
-- [Download Latest EXE](https://github.com/teong-geuri/toutube-downloder/releases/latest/download/youtube-downloder-cli.exe)
-- [All GitHub Releases](https://github.com/teong-geuri/toutube-downloder/releases)
+- [Download Latest EXE](https://github.com/teong-geuri/youtube-downloder/releases/latest/download/youtube-downloder-cli.exe)
+- [All GitHub Releases](https://github.com/teong-geuri/youtube-downloder/releases)
 
 Node.js를 별도로 설치할 필요가 없습니다. EXE는 대화형 콘솔 및 CLI 인수를 모두 지원합니다.
 
@@ -66,6 +69,28 @@ npx youtube-downloder-cli@latest --help
 ```
 
 npm 버전에는 대화형 콘솔 메뉴가 포함되지 않으며, 인수 없이 실행하면 도움말을 출력합니다.
+
+### GitHub Packages
+
+GitHub Packages를 통해서도 JavaScript CLI를 설치할 수 있습니다.
+
+- [GitHub Packages](https://github.com/teong-geuri/youtube-downloder/packages)
+
+Node.js 22.13.0 이상과 `read:packages` 권한이 있는 GitHub Personal Access Token (classic)이 필요합니다.
+
+```powershell
+npm login --scope=@teong-geuri --registry=https://npm.pkg.github.com --auth-type=legacy
+```
+
+```powershell
+npm install -g @teong-geuri/youtube-downloder-cli
+```
+
+```powershell
+youtube-downloder-cli --help
+```
+
+npm Registry 버전과 동일한 CLI 기능을 제공합니다.
 
 ## Usage
 
@@ -187,8 +212,8 @@ youtube-downloder-cli --format aac "URL1" "URL2"
 ### Clone Repository
 
 ```powershell
-git clone https://github.com/teong-geuri/toutube-downloder.git
-cd toutube-downloder
+git clone https://github.com/teong-geuri/youtube-downloder.git
+cd youtube-downloder
 ```
 
 ### Install Dependencies
@@ -238,12 +263,13 @@ npm pack --dry-run
 ## Project Structure
 
 ```text
-toutube-downloder/
+youtube-downloder/
 ├── .github/
 │   └── workflows/
 │       ├── ci.yml
 │       ├── release.yml
-│       └── npm-publish.yml
+│       ├── npm-publish.yml
+│       └── github-packages.yml
 ├── src/
 │   ├── main.ts       # npm CLI entry point
 │   ├── exe.ts        # EXE entry point
@@ -266,52 +292,53 @@ toutube-downloder/
 
 ## Release Management
 
-Windows EXE와 npm CLI는 독립적인 버전 체계를 사용합니다. 아래 절차는 해당 자동 배포 워크플로우가 저장소에 적용된 이후를 기준으로 합니다.
+Windows EXE, npm Registry 및 GitHub Packages는 통합된 버전 체계를 사용합니다.
 
-| Tag | Distribution | Artifact |
+Git 태그를 기반으로 GitHub Actions가 자동으로 빌드 및 배포를 수행합니다.
+
+| Distribution | Workflow | Artifact |
 |---|---|---|
-| `exe-v1.0.0` | GitHub Releases | EXE + SHA256SUMS.txt |
-| `npm-v1.0.0` | npm Registry | JavaScript CLI package |
+| GitHub Releases | `release.yml` | Windows EXE |
+| npm Registry | `npm-publish.yml` | `youtube-downloder-cli` |
+| GitHub Packages | `github-packages.yml` | `@teong-geuri/youtube-downloder-cli` |
 
-### Windows EXE Release
-
-```powershell
-git tag exe-v1.0.1
-git push origin exe-v1.0.1
-```
-
-GitHub Actions가 다음 작업을 수행하도록 구성합니다.
-
-1. 잠금 파일 기반 의존성 설치
-2. 보안 취약점 검사
-3. ESLint 및 TypeScript 검사
-4. EXE 버전 적용
-5. Windows EXE 빌드
-6. EXE 버전 검증
-7. SHA-256 체크섬 생성
-8. GitHub Release 생성 또는 첨부 파일 업로드
-9. 가장 높은 안정 EXE 버전을 Latest Release로 지정
-
-GitHub 웹에서 `exe-vX.Y.Z` 태그로 릴리스를 게시하는 방식도 지원하도록 구성할 수 있습니다. 기존 릴리스 첨부 파일을 교체하는 워크플로우는 Immutable Releases와 호환되지 않습니다.
-
-### npm Release
+### Create Release
 
 ```powershell
-git tag npm-v1.0.1
-git push origin npm-v1.0.1
+git tag v1.0.2
+git push origin v1.0.2
 ```
 
-또는 GitHub Actions의 **Publish npm CLI** 워크플로우에서 버전을 입력하여 수동으로 실행합니다.
+### Automated Release Pipeline
 
-JavaScript 패키지만 npm Registry에 게시하며, npm 배포용 GitHub Release는 생성하지 않습니다. 동일한 npm 버전은 재게시할 수 없습니다.
+- 잠금 파일 기반 의존성 설치
+- npm audit 기반 보안 취약점 검사
+- ESLint 및 TypeScript 검사
+- Git 태그 기반 버전 적용
+- Windows EXE 및 JavaScript CLI 빌드
+- EXE 버전 검증
+- SHA-256 체크섬 생성
+- 프로젝트 및 Node.js 라이선스 첨부
+- GitHub Release 생성
+- npm Registry 배포
+- GitHub Packages 배포
+- Latest Release 자동 갱신
 
-자동 게시 전 npm 패키지 소유권 확보와 Trusted Publishing (OIDC) 설정이 필요합니다.
+각 배포 워크플로우는 독립적으로 실행됩니다.
+
+### Authentication
+
+- npm Registry: Trusted Publishing (OIDC)
+- GitHub Packages: GitHub Actions GITHUB_TOKEN
+- GitHub Releases: GitHub Actions GITHUB_TOKEN
+
+이미 게시된 패키지 버전은 덮어쓸 수 없으므로 새로운 버전 태그를 사용해야 합니다.
 
 ## Update
 
 ### Windows EXE
 
-[Latest GitHub Release](https://github.com/teong-geuri/toutube-downloder/releases/latest)에서 최신 EXE를 다운로드하여 기존 파일을 교체합니다.
+[Latest GitHub Release](https://github.com/teong-geuri/youtube-downloder/releases/latest)에서 최신 EXE를 다운로드하여 기존 파일을 교체합니다.
 
 현재 EXE 자체의 자동 교체 기능은 제공하지 않습니다.
 
@@ -319,6 +346,12 @@ JavaScript 패키지만 npm Registry에 게시하며, npm 배포용 GitHub Relea
 
 ```powershell
 npm update -g youtube-downloder-cli
+```
+
+### GitHub Packages
+
+```powershell
+npm update -g @teong-geuri/youtube-downloder-cli
 ```
 
 ### yt-dlp
@@ -336,6 +369,9 @@ yt-dlp는 기본적으로 프로그램 실행 시 자동으로 업데이트됩�
 - ESLint 정적 분석 및 TypeScript 타입 검사
 - package-lock.json 기반 재현 가능한 의존성 설치
 - npm Trusted Publishing (OIDC) 기반 배포 설정
+- GitHub Actions GITHUB_TOKEN 기반 GitHub Packages 배포
+- 워크플로우별 최소 권한 설정
+- Git 태그 기반 자동 버전 관리
 
 현재 Windows EXE에는 공인 코드 서명이 적용되어 있지 않습니다. SHA-256 체크섬은 파일 무결성 확인용이며 코드 서명을 대체하지 않습니다.
 
