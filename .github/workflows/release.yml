@@ -74,7 +74,7 @@ jobs:
             throw "EXE build output not found"
           }
 
-          $actual = (& .\youtube-downloder_cli.exe --version | Out-String).Trim()
+          $actual = (& .\youtube-downloder-cli.exe --version | Out-String).Trim()
           $expected = (Get-Content exe-version.txt -Raw).Trim()
 
           if ($LASTEXITCODE -ne 0 -or $actual -ne $expected) {
