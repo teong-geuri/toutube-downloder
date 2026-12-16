@@ -33,7 +33,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/teong-geuri/toutube-downloder.git"
+    "url": "git+https://github.com/teong-geuri/youtube-downloder.git"
   },
   "publishConfig": {
     "access": "public"
