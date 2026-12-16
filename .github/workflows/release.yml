@@ -70,7 +70,7 @@ jobs:
       - name: Verify Build Output
         shell: pwsh
         run: |
-          if (!(Test-Path "youtube-downloder_cli.exe")) {
+          if (!(Test-Path "youtube-downloder-cli.exe")) {
             throw "EXE build output not found"
           }
 
@@ -104,7 +104,7 @@ jobs:
         shell: pwsh
         run: |
           Get-FileHash `
-            youtube-downloder_cli.exe, `
+            youtube-downloder-cli.exe, `
             LICENSE, `
             NODE-LICENSE.txt `
             -Algorithm SHA256 |
@@ -120,14 +120,14 @@ jobs:
 
           if ($LASTEXITCODE -eq 0) {
             gh release upload "$env:TAG" `
-              youtube-downloder_cli.exe `
+              youtube-downloder-cli.exe `
               SHA256SUMS.txt `
               LICENSE `
               NODE-LICENSE.txt `
               --clobber
           } else {
             gh release create "$env:TAG" `
-              youtube-downloder_cli.exe `
+              youtube-downloder-cli.exe `
               SHA256SUMS.txt `
               LICENSE `
               NODE-LICENSE.txt `
@@ -146,7 +146,7 @@ jobs:
         run: |
           $tags = gh api --paginate `
             "repos/$env:GITHUB_REPOSITORY/releases" `
-            --jq '.[] | select(.draft == false and .prerelease == false) | select(any(.assets[]; .name == "youtube-downloder_cli.exe")) | .tag_name'
+            --jq '.[] | select(.draft == false and .prerelease == false) | select(any(.assets[]; .name == "youtube-downloder-cli.exe")) | .tag_name'
 
           if ($LASTEXITCODE -ne 0) {
             throw "Failed to retrieve releases"

@@ -56,14 +56,14 @@ jobs:
       - name: Verify EXE
         shell: pwsh
         run: |
-          $actual = (& .\youtube-downloder_cli.exe --version | Out-String).Trim()
+          $actual = (& .\youtube-downloder-cli.exe --version | Out-String).Trim()
           $expected = (Get-Content exe-version.txt -Raw).Trim()
 
           if ($LASTEXITCODE -ne 0 -or $actual -ne $expected) {
             throw "EXE version verification failed"
           }
 
-          & .\youtube-downloder_cli.exe --help
+          & .\youtube-downloder-cli.exe --help
 
           if ($LASTEXITCODE -ne 0) {
             throw "EXE help verification failed"
