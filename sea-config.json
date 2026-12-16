@@ -1,7 +1,6 @@
-
 {
     "main": "build/exe.js",
-    "output": "youtube-downloder_cli.exe",
+    "output": "youtube-downloder-cli.exe",
     "disableExperimentalSEAWarning": true,
     "useSnapshot": false,
     "useCodeCache": false,
