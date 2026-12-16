@@ -3,7 +3,7 @@ name: Publish npm CLI
 on:
   push:
     tags:
-      - "npm-v*"
+      - "v*"
 
   workflow_dispatch:
     inputs:
@@ -54,7 +54,7 @@ jobs:
           if ($env:GITHUB_EVENT_NAME -eq "workflow_dispatch") {
             $version = $env:INPUT_VERSION
           } else {
-            $version = $env:TAG -replace '^npm-v', ''
+            $version = $env:TAG -replace '^v', ''
           }
 
           if ($version -notmatch '^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$') {

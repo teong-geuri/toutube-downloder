@@ -1,23 +1,15 @@
-
 name: Release Windows EXE
 
 on:
-  release:
-    types: [published]
-
   push:
     tags:
-      - "exe-v*"
+      - "v*"
 
 permissions:
   contents: write
 
 jobs:
   release:
-    if: |
-      github.event_name == 'push' ||
-      startsWith(github.event.release.tag_name, 'exe-v')
-
     runs-on: windows-latest
     timeout-minutes: 20
 
@@ -51,11 +43,11 @@ jobs:
       - name: Set EXE Version
         shell: pwsh
         run: |
-          if ($env:TAG -notmatch '^exe-v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$') {
+          if ($env:TAG -notmatch '^v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$') {
             throw "Invalid EXE version tag"
           }
 
-          $version = $env:TAG.Substring(5)
+          $version = $env:TAG.Substring(1)
 
           $version | Set-Content exe-version.txt -Encoding ascii
 
@@ -153,8 +145,8 @@ jobs:
           }
 
           $latest = $tags |
-            Where-Object { $_ -match '^exe-v\d+\.\d+\.\d+$' } |
-            Sort-Object { [version]($_.Substring(5)) } -Descending |
+            Where-Object { $_ -match '^v\d+\.\d+\.\d+$' } |
+            Sort-Object { [version]($_.Substring(1)) } -Descending |
             Select-Object -First 1
 
           if ($latest) {
